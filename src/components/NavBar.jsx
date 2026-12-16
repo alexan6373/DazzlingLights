@@ -1,11 +1,17 @@
 import React from 'react'
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom'
+import { TreePine } from 'lucide-react'
 
 export function NavBar() {
     return (
-        <>
-            <Link to="/calendar" className="navbar-button">Calendar</Link>
-            <Link to="/calendar" className="navbar-button">Calendar</Link>
-        </>
-  );
+        <header>
+            <div className="header-content">
+                <h1><TreePine size={32} />Dazzling Lights</h1>
+                <nav>
+                    <NavLink to="/" className="navbar-button">Home</NavLink>
+                    <NavLink to="/about" className="navbar-button">About</NavLink>
+                </nav>
+            </div>
+        </header>
+    );
 }

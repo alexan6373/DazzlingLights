@@ -25,3 +25,11 @@ export const locations = [
         position: { lat: 49.28864, lng: -123.11112 },
     },
 ];
+
+export const presets = [
+    { name: 'Vancouver', lat: 49.2611, lng: -123.1139 },
+    { name: 'Toronto', lat: 43.6532, lng: -79.3832 },
+    { name: 'Los Angeles', lat: 34.0522, lng: -118.2437 },
+    { name: 'New York', lat: 40.7128, lng: -74.0060 },
+    { name: 'San Francisco', lat: 37.7749, lng: -122.4194 }
+];

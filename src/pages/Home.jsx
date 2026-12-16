@@ -1,46 +1,51 @@
-import React from 'react';
-import { APIProvider, Map, AdvancedMarker } from '@vis.gl/react-google-maps';
 import { locations } from '../helper'
-
+import { presets } from '../helper'
 import { NavBar } from '../components/NavBar.jsx'
 
-const center = { lat: 49.2611, lng: -123.1139 };
+import React from 'react';
+import { useState } from 'react';
+import { APIProvider, Map, AdvancedMarker } from '@vis.gl/react-google-maps';
 
 export function Home() {
+    const [center, setCenter] = useState({ lat: 49.2611, lng: -123.1139 })
+
     return (
         <>
-            <header>
-                <h1>Dazzling Lights</h1>
-            </header>
+            <NavBar />
+            <div id='map' className='map'>
+                <APIProvider apiKey={import.meta.env.VITE_MAPS_API}>
+                    <Map
+                        center={center}
+                        onCameraChanged={(e) => setCenter(e.detail.center)}
+                        defaultZoom={10}
+                        mapId={import.meta.env.VITE_MAP_ID || 'DAZZLING_LIGHTS'}
+                        fullscreenControl={false}
+                        cameraControl={false}
+                    >
+                        {locations.map((location) => (
+                            <AdvancedMarker
+                                key={location.id}
+                                position={location.position}
+                            />
+                        ))}
+                    </Map>
+                </APIProvider>
+            </div>
 
-            <main>
-                <NavBar />
-                <div id='map' className='map'>
-                    <APIProvider apiKey={import.meta.env.VITE_MAPS_API}>
-                        <Map
-                            defaultCenter={center}
-                            defaultZoom={10}
-                            mapId={import.meta.env.VITE_MAP_ID || 'DAZZLING_LIGHTS'}
-                            zoomControl={false}
-                            streetViewControl={false}
-                            mapTypeControl={false}
-                            fullscreenControl={false}
-                            cameraControl={false}
+            <div className='presets'>
+                <h2>Preset locations</h2>
+                <div className='preset-button-container'>
+                    {presets.map((preset) => (
+                        <button
+                            key={preset.name}
+                            className='preset-button'
+                            onClick={() => setCenter({ lat: preset.lat, lng: preset.lng })}
                         >
-                            {locations.map((location) => (
-                                <AdvancedMarker
-                                    key={location.id}
-                                    position={location.position}
-                                />
-                            ))}
-                        </Map>
-                    </APIProvider>
+                            {preset.name}
+                        </button>
+                    ))}
                 </div>
-            </main>
-
-            <footer>
-                <p>Explore holiday light displays around Vancouver. More details coming soon.</p>
-            </footer>
+            </div>
         </>
     );
 }

@@ -1,29 +1,101 @@
 body {
-  width: 80%;
-  margin: 0 auto;
-  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: #fdf9f0;
+  color: #173f34;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.header-content, .map, .presets, main {
+  width: min(90%, 1200px);
+  margin-inline: auto;
 }
 
 header {
+  background: #103e32 url('./lights.svg') repeat-x center top;
+  color: #fff9e9;
+  padding: 42px 0 20px;
+  margin-bottom: 24px;
+}
+
+.header-content, h1, nav, .preset-button-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 0;
+  gap: 12px;
+}
+
+.header-content {
+  justify-content: space-between;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  line-height: 1.2;
 }
 
 h1 {
-  margin: 0;
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
 }
 
-nav {
-  display: flex;
-  gap: 1rem;
+h1 svg { color: #ffda83; }
+h2 { font-size: 1.45rem; }
+
+.navbar-button, .preset-button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font: 600 0.95rem/1.5 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.navbar-button {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar-button:hover { background: #285746; }
+.navbar-button.active { background: #fff5dc; color: #842437; }
+
+.navbar-button:focus-visible, .preset-button:focus-visible {
+  outline: 3px solid #d49832;
+  outline-offset: 3px;
 }
 
 .map {
-  height: 80vh;
-  width: 100%;
+  height: clamp(470px, 62vh, 720px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #153c3226, 0 5px 18px #153c3210;
+}
+
+.presets {
+  padding: 24px 0 36px;
+}
+
+.preset-button-container {
+  margin-top: 14px;
+}
+
+.preset-button {
+  border: 1px solid #d7b6ad;
+  background: #fffdf9;
+  color: #922a38;
+}
+
+.preset-button:hover, .preset-button:active {
+  background: #922a38;
+  border-color: #922a38;
+  color: white;
+}
+
+main p { max-width: 60ch; }
+
+@media (max-width: 560px) {
+  header { padding: 38px 0 14px; margin-bottom: 16px; }
+  .header-content { flex-direction: column; }
+  .map { height: 52svh; min-height: 470px; }
+  .presets { padding-top: 20px; }
+  .preset-button-container { gap: 8px; }
+  .preset-button { padding-inline: 12px; flex: 1 0 auto; }
 }

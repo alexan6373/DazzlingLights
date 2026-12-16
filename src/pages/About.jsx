@@ -1,13 +1,12 @@
 import React from 'react';
+import { NavBar } from '../components/NavBar.jsx'
 
 export function About() {
     return (
         <>
-            <header>
-                <h1>Dazzling Lights</h1>
-            </header>
-
+            <NavBar />
             <main>
+                <h2>About Dazzling Lights</h2>
                 <p>Explore holiday light displays around Vancouver. More details coming soon.</p>
             </main>
 
