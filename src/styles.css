@@ -11,7 +11,7 @@ body {
 }
 
 header {
-  background: #103e32 url('./lights.svg') repeat-x center top;
+  background: #103e32 url('./assets/lights.svg') repeat-x center top;
   color: #fff9e9;
   padding: 42px 0 20px;
   margin-bottom: 24px;

@@ -1,6 +1,6 @@
-import { locations } from '../helper'
-import { presets } from '../helper'
-import { NavBar } from '../components/NavBar.jsx'
+import { locations } from '../components/helper'
+import { presets } from '../components/helper'
+import { NavBar } from '../components/NavBar'
 
 import React from 'react';
 import { useState } from 'react';
