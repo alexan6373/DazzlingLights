@@ -62,6 +62,7 @@ export function Home() {
     center: { lat: city.lat, lng: city.lng },
     zoom: city.zoom,
   });
+  const [mapReady, setMapReady] = useState(false);
   const [selected, setSelected] = useState<Location | null>(null);
   const close = () => setSelected(null);
 
@@ -89,9 +90,10 @@ export function Home() {
         ))}
       </div>
       <div id="map" className="map">
-        <APIProvider apiKey={import.meta.env.VITE_MAPS_API}>
+        <APIProvider apiKey={import.meta.env.VITE_MAPS_API} version="quarterly">
           <Map
             {...camera}
+            onIdle={({ map }) => setMapReady(!!map.getDiv()?.isConnected)}
             onCameraChanged={({ detail }) =>
               setCamera({ center: detail.center, zoom: detail.zoom })
             }
@@ -103,27 +105,29 @@ export function Home() {
             zoomControl
             clickableIcons={false}
           >
-            {locations.map((location) => {
-              const { Icon, color } =
-                ornaments[(location.id - 1) % ornaments.length];
-              const active = location.id === selected?.id;
-              return (
-                <AdvancedMarker
-                  key={location.id}
-                  title={location.name}
-                  position={{ lat: location.lat, lng: location.lng }}
-                  zIndex={active ? 1 : 0}
-                  onClick={() => setSelected(active ? null : location)}
-                >
-                  <span
-                    className={`ornament ${color}${active ? ' selected' : ''}`}
+            {/* AdvancedMarker attaches to the map immediately on mount. */}
+            {mapReady &&
+              locations.map((location) => {
+                const { Icon, color } =
+                  ornaments[(location.id - 1) % ornaments.length];
+                const active = location.id === selected?.id;
+                return (
+                  <AdvancedMarker
+                    key={location.id}
+                    title={location.name}
+                    position={{ lat: location.lat, lng: location.lng }}
+                    zIndex={active ? 1 : 0}
+                    onClick={() => setSelected(active ? null : location)}
                   >
-                    <Icon size={22} aria-hidden />
-                  </span>
-                </AdvancedMarker>
-              );
-            })}
-            {selected && (
+                    <span
+                      className={`ornament ${color}${active ? ' selected' : ''}`}
+                    >
+                      <Icon size={22} aria-hidden />
+                    </span>
+                  </AdvancedMarker>
+                );
+              })}
+            {mapReady && selected && (
               <LocationPopup key={selected.id} place={selected} close={close} />
             )}
           </Map>
