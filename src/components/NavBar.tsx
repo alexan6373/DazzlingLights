@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { TreePine } from 'lucide-react';
 
+// Shared header UI for the map and About pages. NavLink marks the active page.
 export function NavBar() {
   return (
     <header>

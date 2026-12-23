@@ -5,11 +5,12 @@ import { useEffect, useState } from 'react';
 export type Location = {
   id: number;
   name: string;
-  description: string | null;
   lat: number;
   lng: number;
+  image: string;
 };
 
+// Each entry creates a city button in Map.tsx and sets its starting view.
 const presets = [
   { name: 'Vancouver', lat: 49.333, lng: -123.15, zoom: 11 },
   { name: 'Toronto', lat: 43.651, lng: -79.372, zoom: 13 },
@@ -18,6 +19,7 @@ const presets = [
   { name: 'San Francisco', lat: 37.798, lng: -122.415, zoom: 13 },
 ];
 
+// Fetch marker data from Supabase. Map.tsx renders the markers and popups.
 export function useLocations() {
   const [locations, setLocations] = useState<Location[]>([]);
 

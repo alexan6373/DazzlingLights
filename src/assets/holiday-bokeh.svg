@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="200" viewBox="0 0 1200 200">
+  <defs>
+    <radialGradient id="ruby">
+      <stop stop-color="#df0034"/>
+      <stop offset=".32" stop-color="#df0034" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#df0034" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ruby-bulb">
+      <stop stop-color="#ffd8ab"/>
+      <stop offset=".32" stop-color="#df0034"/>
+      <stop offset=".42" stop-color="#df0034" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#df0034" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red">
+      <stop stop-color="#ff002a"/>
+      <stop offset=".32" stop-color="#ff002a" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#ff002a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="red-bulb">
+      <stop stop-color="#ffb482"/>
+      <stop offset=".32" stop-color="#ff002a"/>
+      <stop offset=".42" stop-color="#ff002a" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#ff002a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold">
+      <stop stop-color="#ffb600"/>
+      <stop offset=".32" stop-color="#ffb600" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#ffb600" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold-bulb">
+      <stop stop-color="#ffffbe"/>
+      <stop offset=".32" stop-color="#ffb600"/>
+      <stop offset=".42" stop-color="#ffb600" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#ffb600" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffffea"/>
+      <stop offset=".34" stop-color="#fff1b8"/>
+      <stop offset=".39" stop-color="#ffca68" stop-opacity=".86"/>
+      <stop offset=".52" stop-color="#ffc437" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#ff9231" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="glow" r="1" fill="url(#light)"/>
+    <circle id="haze" r="1" />
+    <filter id="blur" x="-20%" y="-100%" width="140%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="200" fill="#50091b"/>
+  <g fill="url(#ruby)">
+    <use xlink:href="#haze" transform="translate(250 0) scale(240)"/>
+    <use xlink:href="#haze" transform="translate(700 180) scale(210)"/>
+    <use xlink:href="#haze" transform="translate(980 0) scale(185)"/>
+  </g>
+  <g fill="url(#red)">
+    <use xlink:href="#haze" transform="translate(90 154) scale(76)"/>
+    <use xlink:href="#haze" transform="translate(446 18) scale(68)"/>
+    <use xlink:href="#haze" transform="translate(723 137) scale(64)"/>
+    <use xlink:href="#haze" transform="translate(1110 46) scale(90)"/>
+  </g>
+  <g fill="url(#gold)">
+    <use xlink:href="#haze" transform="translate(179 41) scale(114)"/>
+    <use xlink:href="#haze" transform="translate(564 139) scale(164)"/>
+    <use xlink:href="#haze" transform="translate(815 31) scale(94)"/>
+    <use xlink:href="#haze" transform="translate(1027 203) scale(126)"/>
+  </g>
+  <g filter="url(#blur)" opacity=".9">
+    <use xlink:href="#glow" transform="translate(157 83) scale(67)"/>
+    <use xlink:href="#glow" transform="translate(317 190) scale(53)"/>
+    <use xlink:href="#glow" transform="translate(398 50) scale(29)"/>
+    <use xlink:href="#glow" transform="translate(532 153) scale(89)"/>
+    <use xlink:href="#glow" transform="translate(620 5) scale(57)"/>
+    <use xlink:href="#glow" transform="translate(789 62) scale(64)"/>
+    <use xlink:href="#glow" transform="translate(930 126) scale(40)"/>
+    <use xlink:href="#glow" transform="translate(1030 191) scale(68)"/>
+  </g>
+  <use xlink:href="#glow" transform="translate(45 49) scale(35)"/>
+  <use xlink:href="#glow" transform="translate(122 176) scale(21)"/>
+  <use xlink:href="#glow" transform="translate(209 26) scale(42)"/>
+  <use xlink:href="#glow" transform="translate(368 130) scale(23)"/>
+  <use xlink:href="#glow" transform="translate(478 99) scale(39)"/>
+  <use xlink:href="#glow" transform="translate(534 36) scale(21)"/>
+  <use xlink:href="#glow" transform="translate(601 125) scale(49)"/>
+  <use xlink:href="#glow" transform="translate(654 173) scale(27)"/>
+  <use xlink:href="#glow" transform="translate(687 62) scale(32)"/>
+  <use xlink:href="#glow" transform="translate(838 36) scale(43)"/>
+  <use xlink:href="#glow" transform="translate(872 166) scale(24)"/>
+  <use xlink:href="#glow" transform="translate(973 53) scale(19)"/>
+  <use xlink:href="#glow" transform="translate(1134 151) scale(53)"/>
+  <circle cx="104" cy="57" r="33" fill="url(#ruby-bulb)"/>
+  <circle cx="276" cy="118" r="56" fill="url(#ruby-bulb)"/>
+  <circle cx="393" cy="89" r="35" fill="url(#ruby-bulb)"/>
+  <circle cx="540" cy="179" r="35" fill="url(#ruby-bulb)"/>
+  <circle cx="645" cy="55" r="55" fill="url(#ruby-bulb)"/>
+  <circle cx="799" cy="124" r="46" fill="url(#ruby-bulb)"/>
+  <circle cx="1088" cy="92" r="39" fill="url(#ruby-bulb)"/>
+  <circle cx="75" cy="140" r="46" fill="url(#red-bulb)"/>
+  <circle cx="327" cy="32" r="35" fill="url(#red-bulb)"/>
+  <circle cx="445" cy="39" r="54" fill="url(#red-bulb)"/>
+  <circle cx="556" cy="78" r="31" fill="url(#red-bulb)"/>
+  <circle cx="723" cy="132" r="61" fill="url(#red-bulb)"/>
+  <circle cx="888" cy="87" r="31" fill="url(#red-bulb)"/>
+  <circle cx="1112" cy="28" r="55" fill="url(#red-bulb)"/>
+  <circle cx="246" cy="150" r="27" fill="url(#gold-bulb)"/>
+  <circle cx="488" cy="173" r="36" fill="url(#gold-bulb)"/>
+  <circle cx="751" cy="21" r="29" fill="url(#gold-bulb)"/>
+  <circle cx="1014" cy="110" r="48" fill="url(#gold-bulb)"/>
+</svg>

@@ -5,18 +5,14 @@ import {
   AdvancedMarker,
   InfoWindow,
 } from '@vis.gl/react-google-maps';
-import { Gift, TreePine, Snowflake, Navigation, X, MapPin } from 'lucide-react';
+import { TreePine, Navigation, X, MapPin } from 'lucide-react';
 import { useLocations, type Location } from './useLocations';
 import { NavBar } from '../../components/NavBar';
 
-const ornaments = [
-  { Icon: TreePine, color: 'pine' },
-  { Icon: Gift, color: 'berry' },
-  { Icon: Snowflake, color: 'ice' },
-];
-
+// Lift the popup 48 pixels so it sits above the marker.
 const popupOffset: [number, number] = [0, -48];
 
+// Popup UI for the selected location, including the directions link.
 function LocationPopup({
   place,
   close,
@@ -24,7 +20,6 @@ function LocationPopup({
   place: Location;
   close: () => void;
 }) {
-  const { Icon } = ornaments[(place.id - 1) % ornaments.length];
   return (
     <InfoWindow
       position={{ lat: place.lat, lng: place.lng }}
@@ -36,20 +31,28 @@ function LocationPopup({
     >
       <article className="holiday-card">
         <div className="holiday-banner">
-          <Icon size={30} aria-hidden />
           <button aria-label="Close location" onClick={close}>
             <X size={18} />
           </button>
         </div>
         <h2>{place.name}</h2>
-        {place.description && <p>{place.description}</p>}
-        <a
-          href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Navigation size={16} aria-hidden /> Get directions
-        </a>
+        <img src={place.image} style={{ width: `80%` }} />
+        <div className="popup-actions">
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Navigation size={16} aria-hidden /> Get directions
+          </a>
+          <a
+            href={`https://www.capbridge.com/events/canyon-lights/`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Navigation size={16} aria-hidden /> Website
+          </a>
+        </div>
       </article>
     </InfoWindow>
   );
@@ -57,6 +60,7 @@ function LocationPopup({
 
 export function Home() {
   const { locations, presets } = useLocations();
+  // Keep the highlighted city separate from the camera so users can pan freely.
   const [city, setCity] = useState(presets[0]);
   const [camera, setCamera] = useState({
     center: { lat: city.lat, lng: city.lng },
@@ -69,6 +73,7 @@ export function Home() {
   return (
     <>
       <NavBar />
+      {/* City selector UI. The active button shows a pin and uses aria-pressed. */}
       <div className="presets" role="group" aria-label="Choose a city">
         {presets.map((preset) => (
           <button
@@ -89,6 +94,7 @@ export function Home() {
           </button>
         ))}
       </div>
+      {/* Google Maps controls and camera behavior are configured on Map below. */}
       <div id="map" className="map">
         <APIProvider apiKey={import.meta.env.VITE_MAPS_API} version="quarterly">
           <Map
@@ -108,8 +114,6 @@ export function Home() {
             {/* AdvancedMarker attaches to the map immediately on mount. */}
             {mapReady &&
               locations.map((location) => {
-                const { Icon, color } =
-                  ornaments[(location.id - 1) % ornaments.length];
                 const active = location.id === selected?.id;
                 return (
                   <AdvancedMarker
@@ -119,14 +123,14 @@ export function Home() {
                     zIndex={active ? 1 : 0}
                     onClick={() => setSelected(active ? null : location)}
                   >
-                    <span
-                      className={`ornament ${color}${active ? ' selected' : ''}`}
-                    >
-                      <Icon size={22} aria-hidden />
+                    {/* Marker UI. The selected class highlights the open location. */}
+                    <span className={`ornament${active ? ' selected' : ''}`}>
+                      <TreePine size={22} aria-hidden />
                     </span>
                   </AdvancedMarker>
                 );
               })}
+            {/* Only the selected marker gets a popup. */}
             {mapReady && selected && (
               <LocationPopup key={selected.id} place={selected} close={close} />
             )}
